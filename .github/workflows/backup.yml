@@ -1,0 +1,19 @@
+─ yaml
+name: Mirror to Backup Repo
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror-to-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Mirror to Backup Repository
+        run: |
+          git remote add backup https://x-oauth-basic:${{ secrets.BACKUP_TOKEN }}@github.com/jenjiwu/hermes.git
+          git push backup --mirror
